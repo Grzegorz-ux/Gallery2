@@ -1,0 +1,122 @@
+/* --- Basic page settings --- */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: rgb(214, 213, 213);
+}
+
+/* Header formatting */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  margin-bottom: 8px;
+}
+
+/* --- GALLERY USING GRID TEMPLATE AREAS --- */
+
+.gallery2 {
+  display: grid;
+  gap: 14px; /* Space between images */
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas:
+    'a a b'
+    'a a c'
+    'd e e';
+  padding: 10px;
+}
+
+/* Assigning each figure to its grid area */
+.a {
+  grid-area: a;
+}
+.b {
+  grid-area: b;
+}
+.c {
+  grid-area: c;
+}
+.d {
+  grid-area: d;
+}
+.e {
+  grid-area: e;
+}
+
+/* Styling for each gallery item */
+figure {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden; /* Prevent image overflow outside the border */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35 ease;
+}
+
+/* Slight zoom on hover */
+figure:hover {
+  transform: scale(1.04);
+}
+
+/* Make images responsive and nicely cropped */
+
+figure:hover img {
+  transform: scale(1.1);
+}
+
+/* Make images responsive and nicely cropped */
+figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Keeps image proportions */
+  transition: transform 0.45s ease;
+}
+
+/* Additional zoom effect on image hover */
+
+figure:hover img {
+  transform: scale(1.1);
+}
+
+/* Caption styling */
+figcaption {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  background: #ffffff;
+  padding: 10px;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+/* laptop */
+
+@media (max-width: 800px) {
+  .gallery2 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'a a'
+      'b c'
+      'd e';
+  }
+}
+
+/* Mobile  */
+
+@media (max-width: 320px) {
+  .gallery2 {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'a'
+      'b'
+      'c'
+      'd'
+      'e';
+  }
+}
